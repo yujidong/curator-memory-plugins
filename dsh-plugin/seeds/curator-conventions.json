@@ -1,0 +1,37 @@
+[
+  {
+    "s": "curator",
+    "p": "HAS_CONVENTION",
+    "o": "preregister-immutable",
+    "text": "curator 项目:预注册不可静默改,偏离必须记录 DEVIATIONS.md",
+    "schemaId": "project-conventions@1"
+  },
+  {
+    "s": "curator",
+    "p": "HAS_CONVENTION",
+    "o": "stats-seeds",
+    "text": "curator 项目:统计纪律,实验至少 3 seeds",
+    "schemaId": "project-conventions@1"
+  },
+  {
+    "s": "curator",
+    "p": "HAS_CONVENTION",
+    "o": "privacy-gate",
+    "text": "curator 项目:学生数据目录 IOT106/IOT215/grades/budget 永不进入记忆采集",
+    "schemaId": "project-conventions@1"
+  },
+  {
+    "s": "curator",
+    "p": "HAS_CONVENTION",
+    "o": "experiments-one-dir",
+    "text": "curator 项目:experiments 每实验一目录,目录含 README",
+    "schemaId": "project-conventions@1"
+  },
+  {
+    "s": "curator",
+    "p": "AVOIDS",
+    "o": "vitest",
+    "text": "curator 插件单测用 node --test,不引入 vitest",
+    "schemaId": "project-conventions@1"
+  }
+]

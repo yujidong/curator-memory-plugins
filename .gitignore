@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.dryrun/
+.mimosa/
+.v2c/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+kimi-plugin/mcp/core.json
+minimax-plugin/curator/mcp/core.json

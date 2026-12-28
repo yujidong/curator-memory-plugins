@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "curator": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./mcp/launch.mjs"],
+      "env": {
+        "CURATOR_NLI": "off",
+        "CURATOR_EXTRACT": "skill"
+      },
+      "description": "curator cross-session memory (search, ingest_assertions, repair, audit, revoke_content, revoke, tombstone, status); local, a store of its own for MiniMax Code",
+      "timeout": 30000
+    }
+  }
+}

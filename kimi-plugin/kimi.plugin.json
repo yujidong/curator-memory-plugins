@@ -1,0 +1,25 @@
+{
+  "$schema": "https://statics.kimi.ai/catalog/schemas/kimi.plugin.schema.json",
+  "name": "curator",
+  "version": "0.2.1",
+  "description": "curator cross-session memory for Kimi Code: a local assertion store with provenance, source revocation and content tombstones. All local; a store of its own.",
+  "license": "MIT",
+  "skills": "./skills/",
+  "sessionStart": { "skill": "curator" },
+  "hooks": [
+    { "event": "UserPromptSubmit", "command": "node ./hooks/user-prompt.mjs", "timeout": 20 },
+    { "event": "PostCompact", "command": "node ./hooks/after-compact.mjs", "timeout": 10 },
+    { "event": "PreToolUse", "matcher": "ingest_assertions", "command": "node ./hooks/gate-ingest.mjs", "timeout": 10 }
+  ],
+  "mcpServers": {
+    "curator": {
+      "command": "node",
+      "args": ["./mcp/launch.mjs"],
+      "cwd": "./",
+      "env": {
+        "CURATOR_NLI": "off",
+        "CURATOR_EXTRACT": "skill"
+      }
+    }
+  }
+}

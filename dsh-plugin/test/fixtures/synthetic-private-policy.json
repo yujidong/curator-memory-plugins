@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "pathDenylist": ["Synthetic-Private-Course"],
+  "contentDenylist": ["synthetic\\s+restricted\\s+content"]
+}

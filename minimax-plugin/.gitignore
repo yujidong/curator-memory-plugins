@@ -1,0 +1,2 @@
+# machine-local: where the core integration (mcp/curator-server.mjs + vendor/curator-lib) lives
+curator/mcp/core.json

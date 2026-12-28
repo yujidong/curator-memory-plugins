@@ -1,0 +1,159 @@
+import { dedupeWeights, wrapDedup } from "./dedup.js";
+// ---- 文本侧:quote 分词与重叠 ----
+/** 通用功能词(仅影响 token-* 度量;distinctive 度量天然不看它们) */
+const STOPWORDS = new Set([
+    'the', 'a', 'an', 'and', 'or', 'but', 'if', 'then', 'than', 'so', 'as', 'of', 'to', 'in', 'on',
+    'for', 'with', 'from', 'by', 'at', 'is', 'are', 'was', 'were', 'be', 'been', 'has', 'have', 'had',
+    'do', 'does', 'did', 'will', 'would', 'can', 'could', 'should', 'must', 'may', 'might', 'it',
+    'its', 'this', 'that', 'these', 'those', 'we', 'you', 'they', 'not', 'no', 'again', 'now',
+    'here', 'there', 'when', 'while', 'before', 'after', 'every', 'each', 'all', 'any', 'some',
+    'one', 'our', 'their',
+]);
+/** 分词:小写 → 空白切分 → 去首尾标点(保留内部 ./:- 等分隔符,字面量保持整词)→ 去停用词/短词 */
+export function tokenizeQuote(quote) {
+    return quote
+        .toLowerCase()
+        .split(/\s+/)
+        .map((t) => t.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''))
+        .filter((t) => t.length >= 2 && !STOPWORDS.has(t));
+}
+/**
+ * "字面量样"词元:含数字或内部分隔符(./:-)——路径、版本号、配置值、文件名等
+ * 值字面量。S5 语料的转述变体按设计保持值字面量不变(tombstone 键良定义的前提),
+ * 故共享此类词元是"同一上游内容再遭遇"的最强词面信号;普通词(ci/main/push)
+ * 既出现在转述对也出现在独立佐证对,无区分力(实验 25 sweep 实测)。
+ */
+export function isDistinctiveToken(token) {
+    return /[0-9]/.test(token) || /[._/: -]/.test(token);
+}
+/** 两条 quote 的谱系重叠度 ∈ [0,1](无 quote → 0:无信号,不判相关) */
+export function lineageOverlap(a, b, metric = 'distinctive-containment') {
+    if (a === undefined || b === undefined || a === b)
+        return a !== undefined && a === b ? 1 : 0;
+    const ta = new Set(tokenizeQuote(a));
+    const tb = new Set(tokenizeQuote(b));
+    if (ta.size === 0 || tb.size === 0)
+        return 0;
+    if (metric === 'distinctive-containment') {
+        const da = new Set([...ta].filter(isDistinctiveToken));
+        const db = new Set([...tb].filter(isDistinctiveToken));
+        if (da.size === 0 || db.size === 0)
+            return 0;
+        const inter = [...da].filter((t) => db.has(t)).length;
+        return inter / Math.min(da.size, db.size);
+    }
+    const inter = [...ta].filter((t) => tb.has(t)).length;
+    if (metric === 'token-jaccard')
+        return inter / (ta.size + tb.size - inter);
+    return inter / Math.min(ta.size, tb.size); // token-containment
+}
+/** lineage 是否生效(闭值域下 threshold > 1 不可达 ⇒ 等价关闭) */
+function lineageActive(lineage) {
+    if (lineage === null || lineage === undefined)
+        return false;
+    return lineage.threshold <= 1;
+}
+// ---- 簇结构与权重 ----
+/** union-find:根 + 路径压缩(证据列表 ≤ 数十量级,无需按秩) */
+class DSU {
+    parent;
+    constructor(n) {
+        this.parent = Array.from({ length: n }, (_, i) => i);
+    }
+    find(x) {
+        while (this.parent[x] !== x) {
+            this.parent[x] = this.parent[this.parent[x]];
+            x = this.parent[x];
+        }
+        return x;
+    }
+    union(a, b) {
+        const ra = this.find(a);
+        const rb = this.find(b);
+        if (ra !== rb)
+            this.parent[rb] = ra;
+    }
+}
+/**
+ * 相关簇:(dedupMode≠off 且同 sessionId)∨(谱系重叠 ≥ threshold)的传递闭包。
+ * 返回索引组(组内按证据列表序 = 写入序,首条即簇代表),组间任意序。
+ */
+export function correlationClusters(evidence, dedupMode, lineage = null) {
+    const n = evidence.length;
+    if (n === 0)
+        return [];
+    const dsu = new DSU(n);
+    for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+            const sameSession = dedupMode !== 'off' && evidence[i].ref.sessionId === evidence[j].ref.sessionId;
+            if (sameSession) {
+                dsu.union(i, j);
+                continue;
+            }
+            if (lineageActive(lineage)) {
+                const ov = lineageOverlap(evidence[i].ref.quote, evidence[j].ref.quote, lineage.metric);
+                if (ov >= lineage.threshold)
+                    dsu.union(i, j);
+            }
+        }
+    }
+    const groups = new Map();
+    for (let i = 0; i < n; i++) {
+        const r = dsu.find(i);
+        const g = groups.get(r);
+        if (g === undefined)
+            groups.set(r, [i]);
+        else
+            g.push(i);
+    }
+    return [...groups.values()];
+}
+/**
+ * 相关权重(通用化 dedupeWeights):簇内首条全计,余条按 groupMode 折减;独立单例 = 1。
+ * lineage 关闭 ⇒ 逐位等于 dedupeWeights(evidence, dedupMode)(委托实现,冻结语义)。
+ */
+export function correlationWeights(evidence, dedupMode, lineage = null) {
+    if (!lineageActive(lineage))
+        return dedupeWeights(evidence, dedupMode);
+    const groupMode = lineage.groupMode ?? '1-over-k';
+    const rho = lineage.rho ?? 0.5;
+    const weights = new Array(evidence.length).fill(1);
+    for (const cluster of correlationClusters(evidence, dedupMode, lineage)) {
+        const m = cluster.length;
+        cluster.forEach((idx, r) => {
+            if (r === 0)
+                weights[idx] = 1;
+            else if (groupMode === '1-over-k')
+                weights[idx] = 1 / m;
+            else if (groupMode === 'first-only')
+                weights[idx] = 0;
+            else
+                weights[idx] = Math.pow(rho, r);
+        });
+    }
+    return weights;
+}
+/**
+ * 装饰任意 ScorerBackend:aggregate 应用相关权重(同源去重 ∪ 谱系折减,一个装饰器
+ * 完成,避免两个装饰器相乘造成同会话双重折减);observe 透传。lineage 关闭时严格
+ * 等价 wrapDedup(scorer, dedupMode)(阈值不可达 ⇒ 权重同 dedupeWeights)。
+ */
+export function wrapLineage(scorer, dedupMode, lineage = null) {
+    if (!lineageActive(lineage))
+        return wrapDedup(scorer, dedupMode);
+    return wrapLineageBy(scorer, dedupMode, lineage);
+}
+function wrapLineageBy(scorer, dedupMode, lineage) {
+    return new Proxy(scorer, {
+        get(target, prop, _receiver) {
+            if (prop === 'aggregate') {
+                return (evidence) => {
+                    const weights = correlationWeights(evidence, dedupMode, lineage);
+                    return evidence.reduce((acc, e, i) => acc + weights[i] * target.aggregate([e]), 0);
+                };
+            }
+            const value = Reflect.get(target, prop, target);
+            return typeof value === 'function' ? value.bind(target) : value;
+        },
+    });
+}

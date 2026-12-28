@@ -1,0 +1,16 @@
+{
+  "name": "curator-minimax-plugin",
+  "version": "0.2.1",
+  "private": true,
+  "description": "MiniMax Code local plugin for the curator memory system (command hooks + skill + a pointer to the ZCode integration's MCP server). Zero npm dependencies; the source tree shares the core and installed copies bundle it.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "point-core": "node scripts/point-core.mjs",
+    "validate": "node scripts/validate-package.mjs",
+    "smoke": "node scripts/smoke-minimax.mjs",
+    "install": "node scripts/install.mjs"
+  }
+}

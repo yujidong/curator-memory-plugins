@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "description": "项目约定域 schema(入场实验 1:项目约定跨会话记忆)。schema 只是验证层,存储模型 schema 无关(ARCHITECTURE §3.3)。",
+  "entity_types": {
+    "Project": {
+      "description": "一个代码仓库/研究项目",
+      "properties": ["name", "repo", "purpose"]
+    },
+    "Convention": {
+      "description": "一条项目约定(工作规则、纪律、偏好)",
+      "properties": ["name", "text", "strength"]
+    },
+    "Tool": {
+      "description": "工具/命令/运行时",
+      "properties": ["name", "command"]
+    },
+    "Artifact": {
+      "description": "文档或数据产物",
+      "properties": ["name", "path"]
+    }
+  },
+  "relation_types": {
+    "HAS_CONVENTION": { "description": "项目有约定", "from": "Project", "to": "Convention" },
+    "USES_TOOL": { "description": "项目使用工具", "from": "Project", "to": "Tool" },
+    "AVOIDS": { "description": "项目刻意不用某工具", "from": "Project", "to": "Tool" },
+    "CONVENTION_ABOUT": { "description": "约定针对某工具", "from": "Convention", "to": "Tool" },
+    "CONVENTION_RECORDED_IN": { "description": "约定记录于某文档", "from": "Convention", "to": "Artifact" }
+  }
+}

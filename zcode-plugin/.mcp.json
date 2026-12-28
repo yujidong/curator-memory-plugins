@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "curator": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/curator-server.mjs"],
+      "env": {
+        "CURATOR_NLI": "off",
+        "CURATOR_EXTRACT": "skill"
+      }
+    }
+  }
+}

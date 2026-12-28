@@ -1,0 +1,15 @@
+{
+  "name": "curator-kimi-plugin",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Kimi Code plugin for the curator memory system (hooks + skill + a pointer to the ZCode integration's MCP server). Zero npm dependencies; the source tree shares the core and installed copies bundle it.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "point-core": "node scripts/point-core.mjs",
+    "smoke": "node scripts/smoke-kimi.mjs && node scripts/smoke-install.mjs",
+    "smoke:install": "node scripts/smoke-install.mjs"
+  }
+}

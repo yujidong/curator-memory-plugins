@@ -1,0 +1,12 @@
+{
+  "name": "curator",
+  "version": "0.6.1",
+  "description": "curator cross-session memory for ZCode: KG assertion store with provenance, source revocation and content tombstones. All local.",
+  "author": {
+    "name": "curator project"
+  },
+  "skills": "./skills",
+  "commands": "./commands",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}

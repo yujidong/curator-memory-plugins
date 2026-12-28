@@ -1,0 +1,22 @@
+{
+  "name": "curator-zcode-plugin",
+  "version": "0.6.1",
+  "private": true,
+  "description": "ZCode plugin wrapper for the curator memory system (stdio MCP server + hooks + skill). Zero npm dependencies.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "sync-vendor": "node scripts/sync-vendor.mjs",
+    "smoke": "node scripts/smoke-hooks.mjs && node scripts/smoke-mcp.mjs && node scripts/smoke-pipeline.mjs && node scripts/smoke-ingest.mjs && node scripts/smoke-failure-repair.mjs && node scripts/smoke-revoke-content.mjs && node scripts/smoke-v040.mjs && node scripts/smoke-assisted-revocation.mjs",
+    "smoke:hooks": "node scripts/smoke-hooks.mjs",
+    "smoke:mcp": "node scripts/smoke-mcp.mjs",
+    "smoke:pipeline": "node scripts/smoke-pipeline.mjs",
+    "smoke:ingest": "node scripts/smoke-ingest.mjs",
+    "smoke:failure-repair": "node scripts/smoke-failure-repair.mjs",
+    "smoke:revoke-content": "node scripts/smoke-revoke-content.mjs",
+    "smoke:assisted-revocation": "node scripts/smoke-assisted-revocation.mjs",
+    "smoke:v040": "node scripts/smoke-v040.mjs"
+  }
+}

@@ -1,0 +1,8 @@
+# curator bundle patch —— 挂载本插件。
+# 语法对照:packages/boot/app-boot/README.md(insert 加条目;按 id 替换是整 config 替换)。
+# v1.1:curator 检索走自建 trigram FTS,不再需要翻开 session-query-sqlite;
+# 若 P2 需要 raw-passage 召回(原文摘录),再按 base 层同名条目做 id-targeted 覆盖。
+# P0 M1 dry-run 时对照 dsh 实际装载校验本文件。
+- insert:
+    - id: curator
+      name: '@p3/curator-plugin'

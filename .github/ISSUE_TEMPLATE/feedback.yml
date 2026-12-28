@@ -1,0 +1,34 @@
+name: 试用反馈
+about: 记漏/记多/撤销直觉/检索漏词——驱动下一版
+labels: feedback
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 反馈类型
+      options:
+        - 该记的没记（durable fact 未被记录）
+        - 不该记的记了（噪声/临时信息入库）
+        - 撤销计划不符合直觉（多删/漏删/相关项处理）
+        - 检索漏了（问了没召回）
+        - 其他
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 场景描述
+      description: 当时说了什么/问了什么（可附原话），期望 vs 实际
+    validations:
+      required: true
+  - type: input
+    id: query
+    attributes:
+      label: 若是检索问题，当时的查询词
+  - type: dropdown
+    id: env
+    attributes:
+      label: 使用环境
+      options:
+        - ZCode
+        - pi
+        - 自研 agent（serve.mjs）
+        - dsh

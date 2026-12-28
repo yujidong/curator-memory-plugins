@@ -1,0 +1,106 @@
+{
+  "entity_types": {
+    "Device": {
+      "description": "智能家居设备",
+      "properties": ["name", "device_id", "model", "status", "power_consumption", "type", "category", "brand"]
+    },
+    "Room": {
+      "description": "房间/空间",
+      "properties": ["name", "floor", "area"]
+    },
+    "Scene": {
+      "description": "智能场景模式",
+      "properties": ["name", "description", "trigger_condition"]
+    },
+    "Function": {
+      "description": "设备功能",
+      "properties": ["name", "description"]
+    },
+    "Brand": {
+      "description": "设备品牌",
+      "properties": ["name", "website"]
+    },
+    "State": {
+      "description": "设备状态",
+      "properties": ["name", "description"]
+    },
+    "Action": {
+      "description": "可执行动作",
+      "properties": ["name", "description", "parameters"]
+    }
+  },
+  "relation_types": {
+    "LOCATED_IN": {
+      "description": "设备位于房间",
+      "from": "Device",
+      "to": "Room"
+    },
+    "HAS_FUNCTION": {
+      "description": "设备具有功能",
+      "from": "Device",
+      "to": "Function"
+    },
+    "MANUFACTURED_BY": {
+      "description": "设备由品牌制造",
+      "from": "Device",
+      "to": "Brand"
+    },
+    "CURRENT_STATE": {
+      "description": "设备当前状态",
+      "from": "Device",
+      "to": "State"
+    },
+    "INCLUDES_DEVICE": {
+      "description": "场景包含设备",
+      "from": "Scene",
+      "to": "Device"
+    },
+    "TRIGGERS_ACTION": {
+      "description": "场景触发动作",
+      "from": "Scene",
+      "to": "Action"
+    },
+    "PART_OF": {
+      "description": "房间属于楼层",
+      "from": "Room",
+      "to": "Room"
+    },
+    "CAN_CONTROL": {
+      "description": "动作可控制设备",
+      "from": "Action",
+      "to": "Device"
+    },
+    "INCOMPATIBLE_WITH": {
+      "description": "设备不兼容",
+      "from": "Device",
+      "to": "Device"
+    },
+    "DEPENDS_ON": {
+      "description": "动作依赖于功能",
+      "from": "Action",
+      "to": "Function"
+    }
+  },
+  "device_types": {
+    "lighting": {
+      "description": "照明设备",
+      "examples": ["智能灯泡", "灯带", "吸顶灯", "台灯"]
+    },
+    "climate": {
+      "description": "温控设备",
+      "examples": ["空调", "暖气", "加湿器", "除湿机", "风扇"]
+    },
+    "security": {
+      "description": "安防设备",
+      "examples": ["智能门锁", "摄像头", "门铃", "报警器"]
+    },
+    "curtain": {
+      "description": "窗帘设备",
+      "examples": ["电动窗帘", "百叶窗"]
+    },
+    "appliance": {
+      "description": "家电设备",
+      "examples": ["电视", "音响", "扫地机器人", "空气净化器"]
+    }
+  }
+}

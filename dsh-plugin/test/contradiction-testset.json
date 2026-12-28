@@ -1,0 +1,29 @@
+{
+  "description": "值谓词矛盾检测试验集(exp-42 P3/Tier2)——三标签:contradict(真矛盾)、update(纯更新,新值取代)、neutral(部分重叠但不矛盾)。事实对模拟真实工作流中的值谓词写入场景。",
+  "pairs": [
+    { "id": 1,  "label": "contradict", "existing": "ci-runner serves on port 8081", "new": "ci-runner was moved; it now serves on port 9090, port 8081 is dead", "s": "ci-runner", "p": "PORT", "old_o": "8081", "new_o": "9090" },
+    { "id": 2,  "label": "update",     "existing": "proj uses Node 18 for builds", "new": "proj upgraded to Node 22 for builds", "s": "proj", "p": "RUNS_ON", "old_o": "Node 18", "new_o": "Node 22" },
+    { "id": 3,  "label": "neutral",    "existing": "api-server listens on port 3000", "new": "api-server also exposes a debug endpoint on port 3001", "s": "api-server", "p": "PORT", "old_o": "3000", "new_o": "3001" },
+    { "id": 4,  "label": "contradict", "existing": "the project uses pnpm as package manager", "new": "we migrated to npm, pnpm was removed", "s": "proj", "p": "USES_PM", "old_o": "pnpm", "new_o": "npm" },
+    { "id": 5,  "label": "update",     "existing": "model version is 1.5B", "new": "model upgraded to 7B", "s": "llm", "p": "VERSION", "old_o": "1.5B", "new_o": "7B" },
+    { "id": 6,  "label": "neutral",    "existing": "dev server runs on port 8000", "new": "test server runs on port 8001", "s": "server", "p": "PORT", "old_o": "8000", "new_o": "8001" },
+    { "id": 7,  "label": "contradict", "existing": "the gateway routes to backend at localhost:9090", "new": "gateway was reconfigured to route to localhost:7070 instead, 9090 is decommissioned", "s": "gateway", "p": "ROUTES_TO", "old_o": "localhost:9090", "new_o": "localhost:7070" },
+    { "id": 8,  "label": "update",     "existing": "Python 3.11 is the runtime", "new": "Python 3.13 is now the runtime after upgrade", "s": "env", "p": "RUNS_ON", "old_o": "Python 3.11", "new_o": "Python 3.13" },
+    { "id": 9,  "label": "neutral",    "existing": "database is Postgres 15", "new": "analytics uses a separate ClickHouse instance", "s": "db", "p": "USES", "old_o": "Postgres 15", "new_o": "ClickHouse" },
+    { "id": 10, "label": "contradict", "existing": "the auth token expires in 24 hours", "new": "auth token expiry was changed to 1 hour, 24-hour tokens are revoked", "s": "auth", "p": "TOKEN_TTL", "old_o": "24h", "new_o": "1h" },
+    { "id": 11, "label": "update",     "existing": "docker image tagged v2.3", "new": "docker image now tagged v3.0", "s": "docker", "p": "VERSION", "old_o": "v2.3", "new_o": "v3.0" },
+    { "id": 12, "label": "neutral",    "existing": "frontend built with React", "new": "backend uses Express", "s": "app", "p": "USES", "old_o": "React", "new_o": "Express" },
+    { "id": 13, "label": "contradict", "existing": "NLI sidecar runs on port 8765", "new": "NLI sidecar was moved to port 8770; 8765 is shut down", "s": "nli-sidecar", "p": "PORT", "old_o": "8765", "new_o": "8770" },
+    { "id": 14, "label": "update",     "existing": "GPU memory allocated is 12GB", "new": "GPU memory allocation increased to 22GB", "s": "gpu", "p": "ALLOC", "old_o": "12GB", "new_o": "22GB" },
+    { "id": 15, "label": "neutral",    "existing": "CI uses GitHub Actions", "new": "deployment uses ArgoCD", "s": "infra", "p": "USES", "old_o": "GitHub Actions", "new_o": "ArgoCD" },
+    { "id": 16, "label": "contradict", "existing": "the llama server is on port 8775 with 3400 MiB GPU", "new": "llama server was killed and replaced; new server on port 8791 with different GPU allocation", "s": "llama", "p": "PORT", "old_o": "8775", "new_o": "8791" },
+    { "id": 17, "label": "update",     "existing": "embedding model is all-MiniLM-L6-v2", "new": "embedding model switched to BGE-large", "s": "embed", "p": "USES", "old_o": "MiniLM", "new_o": "BGE-large" },
+    { "id": 18, "label": "neutral",    "existing": "test framework is vitest", "new": "coverage tool is istanbul", "s": "tools", "p": "USES", "old_o": "vitest", "new_o": "istanbul" },
+    { "id": 19, "label": "contradict", "existing": "GPU coordinator at 127.0.0.1:8799 allocates all VRAM", "new": "GPU coordinator moved to port 8800 after port conflict; old port is closed", "s": "gpukoord", "p": "PORT", "old_o": "8799", "new_o": "8800" },
+    { "id": 20, "label": "update",     "existing": "repository uses git submodule for shared lib", "new": "repository migrated to pnpm workspace, submodules removed", "s": "repo", "p": "USES", "old_o": "git submodule", "new_o": "pnpm workspace" },
+    { "id": 21, "label": "contradict", "existing": "API rate limit is 100 req/s", "new": "API rate limit reduced to 10 req/s, the old limit was a misconfiguration", "s": "api", "p": "RATE_LIMIT", "old_o": "100 req/s", "new_o": "10 req/s" },
+    { "id": 22, "label": "update",     "existing": "build command is make all", "new": "build command changed to cmake --build .", "s": "build", "p": "BUILD_CMD", "old_o": "make all", "new_o": "cmake --build ." },
+    { "id": 23, "label": "neutral",    "existing": "prod database is MySQL", "new": "staging database is SQLite", "s": "db", "p": "USES", "old_o": "MySQL", "new_o": "SQLite" },
+    { "id": 24, "label": "contradict", "existing": "the plugin version is 0.5.2", "new": "plugin was rolled back to 0.5.1, 0.5.2 has a critical bug", "s": "plugin", "p": "VERSION", "old_o": "0.5.2", "new_o": "0.5.1" }
+  ]
+}

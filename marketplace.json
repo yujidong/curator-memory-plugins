@@ -1,0 +1,15 @@
+{
+  "name": "dev-curator-integrations",
+  "plugins": [
+    {
+      "name": "curator",
+      "source": "./zcode-plugin",
+      "version": "0.6.1",
+      "description": "curator cross-session memory for ZCode: KG assertion store with provenance, source revocation and content tombstones. All local.",
+      "displayName": "curator memory",
+      "displayName_i18n": { "zh-CN": "curator 跨会话记忆" },
+      "description_i18n": { "zh-CN": "带溯源的 KG 断言记忆:来源撤销、内容墓碑、双保留矛盾渲染,纯本地" },
+      "category": "productivity"
+    }
+  ]
+}

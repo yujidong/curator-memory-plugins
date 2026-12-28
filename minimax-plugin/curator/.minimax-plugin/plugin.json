@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "curator",
+  "displayName": "curator 记忆",
+  "version": "0.2.1",
+  "description": "跨会话记忆：会话开始和每次提问时给出本项目已经确认的事实；一轮对话里确立的持久事实记入本地记忆库；过时或错误的记忆可以精确撤销。全部保存在本机，MiniMax Code 使用自己的记忆库。",
+  "author": "curator project",
+  "icon": "icon.png",
+  "darkIcon": "icon-dark.png",
+  "category": "Productivity",
+  "exampleQueries": [
+    "记住这个项目约定：测试用 node --test 跑",
+    "我们之前决定这个项目用哪个运行器？",
+    "你刚才说的那条记忆过时了，撤销它"
+  ],
+  "apps": [],
+  "mcpServers": ["curator.mcp.json"],
+  "skills": ["skills/curator/SKILL.md"],
+  "hooks": ["hooks/hooks.json"]
+}

@@ -1,0 +1,53 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/session-start.mjs\"",
+            "commandWindows": "node \"${PLUGIN_ROOT}\\hooks\\session-start.mjs\"",
+            "timeout": 9
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/user-prompt.mjs\"",
+            "commandWindows": "node \"${PLUGIN_ROOT}\\hooks\\user-prompt.mjs\"",
+            "timeout": 9
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__curator__curator.ingest_assertions|mcp__curator__curator_ingest_assertions|mcp__curator__ingest_assertions",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/gate-ingest.mjs\"",
+            "commandWindows": "node \"${PLUGIN_ROOT}\\hooks\\gate-ingest.mjs\"",
+            "timeout": 6
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/after-compact.mjs\"",
+            "commandWindows": "node \"${PLUGIN_ROOT}\\hooks\\after-compact.mjs\"",
+            "timeout": 6
+          }
+        ]
+      }
+    ]
+  }
+}
