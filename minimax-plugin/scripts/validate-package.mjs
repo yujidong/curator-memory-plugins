@@ -225,7 +225,7 @@ export function validatePackage(dir) {
     // ---- skills ------------------------------------------------------------------------------
     for (const ref of manifest.skills ?? []) {
       const text = textOf.get(ref)
-      const fm = text === undefined ? null : text.match(/^---\n([\s\S]*?)\n---\n/)
+      const fm = text === undefined ? null : text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/)
       const field = (k) => fm?.[1].match(new RegExp(`^${k}:\\s*(.+)$`, 'm'))?.[1]?.trim().replace(/^["']|["']$/g, '')
       check(fm !== null, `${ref}: starts with YAML front matter`)
       check(field('name') === ref.split('/')[1], `${ref}: front-matter name equals the directory name (${field('name')})`)

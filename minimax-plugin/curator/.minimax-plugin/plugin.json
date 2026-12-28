@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "curator",
   "displayName": "curator 记忆",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "跨会话记忆：会话开始和每次提问时给出本项目已经确认的事实；一轮对话里确立的持久事实记入本地记忆库；过时或错误的记忆可以精确撤销。全部保存在本机，MiniMax Code 使用自己的记忆库。",
   "author": "curator project",
   "icon": "icon.png",

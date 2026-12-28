@@ -13,7 +13,7 @@
 // --package checks another copy of the package (default: the curator/ directory next to this
 // script), e.g. the one install.mjs put into MiniMax Code's plugins directory.
 import { spawn } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,6 +26,8 @@ const CORE = arg('core') ?? null // null: the package's recorded core, as instal
 const PKG = resolve(arg('package') ?? join(HERE, '..', 'curator'))
 const HOME = mkdtempSync(join(tmpdir(), 'curator-minimax-smoke-'))
 const DATA = mkdtempSync(join(tmpdir(), 'curator-minimax-smoke-data-'))
+const CRLF_ROOT = mkdtempSync(join(tmpdir(), 'curator-minimax-crlf-'))
+const CRLF_PKG = join(CRLF_ROOT, 'curator')
 const ALLOWED = 'C:\\Users\\someone\\projects\\smoke-api'
 const EXCLUDED = 'C:\\Users\\someone\\teaching\\IOT106\\homework'
 const SESSION = 'session_smoke_01'
@@ -145,6 +147,11 @@ try {
   // ---- 0. the package itself ---------------------------------------------------------------
   const statics = validatePackage(PKG)
   check(statics.every((r) => r.ok), `static package check (${statics.filter((r) => r.ok).length}/${statics.length})`, statics.filter((r) => !r.ok).map((r) => r.label).join('; '))
+  cpSync(PKG, CRLF_PKG, { recursive: true })
+  const skillPath = join(CRLF_PKG, 'skills', 'curator', 'SKILL.md')
+  writeFileSync(skillPath, readFileSync(skillPath, 'utf8').replace(/\r?\n/g, '\r\n'))
+  const crlfStatics = validatePackage(CRLF_PKG)
+  check(crlfStatics.every((r) => r.ok), 'a CRLF checkout passes the same static package validation', crlfStatics.filter((r) => !r.ok).map((r) => r.label).join('; '))
   if (process.argv.includes('--require-bundled-core')) {
     check(existsSync(join(PKG, 'core', 'mcp', 'curator-server.mjs')) && existsSync(join(PKG, 'core', 'vendor', 'curator-lib', 'store', 'sqlite-store.js')), 'the installed copy contains its complete curator core')
     const recorded = existsSync(join(PKG, 'mcp', 'core.json')) ? JSON.parse(readFileSync(join(PKG, 'mcp', 'core.json'), 'utf8')).core : undefined
@@ -298,6 +305,7 @@ try {
   server.kill()
   rmSync(HOME, { recursive: true, force: true })
   rmSync(DATA, { recursive: true, force: true })
+  rmSync(CRLF_ROOT, { recursive: true, force: true })
 }
 const failed = results.filter((x) => !x).length
 console.log(`\n${results.length - failed}/${results.length} checks passed`)

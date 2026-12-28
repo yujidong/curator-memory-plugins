@@ -11,7 +11,7 @@ curator 把持久事实保存为 `(subject, predicate, object)` 断言，每条�
 | 接入方式 | 当前包版本 | 已验证的宿主/接口 | 自动注入 | 独立安装器 |
 |---|---:|---|---|---|
 | Kimi Code | `0.2.1` | Kimi hook 契约（最初按 `0.29.1` 核验，并在当前桌面版复验） | 每条用户提示 | 是 |
-| MiniMax Code | `0.2.1` | MiniMax local-plugin v1 / command hooks | SessionStart + 每条用户提示 | 是 |
+| MiniMax Code | `0.2.2` | MiniMax local-plugin v1 / command hooks | SessionStart + 每条用户提示 | 是 |
 | ZCode | `0.6.1` | ZCode marketplace、hooks、MCP | SessionStart | marketplace |
 | dsh | `0.6.3` | 上游提交 `47f9438` | agent pre-step | `file:` 安装 |
 | pi | `0.6` | `before_agent_start` / `input` / extension tools | 每轮 | 复制扩展 |
@@ -114,7 +114,7 @@ node minimax-plugin/scripts/install.mjs --core=zcode-plugin --data-dir=/path/to/
 node minimax-plugin/scripts/smoke-minimax.mjs --package="$HOME/.minimax/plugins/curator" --require-bundled-core
 ```
 
-预期：全部静态检查和 `54/54` 动态检查通过，包含自然语言召回、隐私门槛、真实 MCP 写入与读取。
+预期：全部静态检查和 `53/53` 动态检查通过，包含自然语言召回、隐私门槛、真实 MCP 写入与读取。
 
 开发源码副本的验证可先记录核心位置：
 

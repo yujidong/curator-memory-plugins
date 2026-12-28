@@ -1,4 +1,4 @@
-# curator — MiniMax Code plugin (v0.2.1)
+# curator — MiniMax Code plugin (v0.2.2)
 
 MiniMax Code packaging of the **curator** cross-session memory system, as a
 *local plugin*: the directory `curator/` here is copied to
@@ -69,7 +69,7 @@ Code sessions. Do not point `CURATOR_HOME` at a shared store.
 ```
 node scripts/install.mjs --core=<core directory>  # e.g. ...\curator\integrations\zcode-plugin
 node scripts/install.mjs --dry-run                # what it would write where
-node scripts/smoke-minimax.mjs                    # 52 checks, no model, throwaway store
+node scripts/smoke-minimax.mjs                    # 53 checks, no model, throwaway store
 ```
 
 The data directory is `MINIMAX_DATA_DIR`, then `MAVIS_DATA_DIR`, then
@@ -79,7 +79,7 @@ refuses to touch a directory there that is not a copy of this plugin. Update:
 `node scripts/install.mjs --force` (the previous copy is kept under
 `~/.curator-minimax/backup/`). Verify the installed, self-contained copy with
 `node scripts/smoke-minimax.mjs --package=<installed directory> --require-bundled-core`
-(54 checks). Remove: delete `<data dir>/plugins/curator`
+(53 checks). Remove: delete `<data dir>/plugins/curator`
 (the store under `~/.curator-minimax/` is kept; delete that directory to
 forget everything). MiniMax Code scans the plugins directory by itself; the
 documentation says a restart is not needed, and that a change takes effect in
@@ -92,11 +92,12 @@ assumed, not verified).
 
 ## What is verified, and what is not
 
-- **Verified for v0.2.1 (2026-12-29):** natural-language prompt hooks use the
+- **Verified for v0.2.2 (2026-12-29):** CRLF checkouts pass static validation;
+  v0.2.1 shared fallback recall and bundled-core installation remain covered. natural-language prompt hooks use the
   shared fallback recall and pass the workspace project; the MCP search accepts
   the same optional `project`; the installed package contains its complete core.
-  Source checks: 161 static + 52 dynamic. A temporary installed copy with no
-  source-core dependency: all static checks + 54 dynamic, including real MCP
+  Source checks: 161 static + 53 dynamic. A temporary installed copy with no
+  source-core dependency: all static checks + 53 dynamic, including real MCP
   ingest/search, hook injection, and idempotent reinstallation.
 - Verified (2026-12-14, Node 22.23.5, Windows; `scripts/smoke-minimax.mjs`):
   every hook run through the exact command `hooks/hooks.json` declares — under
@@ -106,7 +107,7 @@ assumed, not verified).
   `prompt`, `tool_name`, `tool_input`); the gate in all its branches; the MCP
   server started as the manifest starts it, including the launcher's refusals;
   the installed copy from its installed location; two core directories (the
-  live ZCode integration and this repository's). 52/52. The static package
+  live ZCode integration and this repository's). 53/53. The static package
   check (`scripts/validate-package.mjs`, 161 checks) follows MiniMax's own
   rules for local plugins.
 - **Seen in the running app after the install (2026-12-14 13:21, from its own
