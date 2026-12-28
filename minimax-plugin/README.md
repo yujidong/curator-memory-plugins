@@ -96,7 +96,7 @@ assumed, not verified).
   Natural-language prompt hooks use the shared fallback recall and pass the workspace project; the MCP search accepts
   the same optional `project`; the installed package contains its complete core.
   Source checks: 161 static + 53 dynamic. A temporary installed copy with no
-  source-core dependency: all static checks + 53 dynamic, including real MCP
+  source-core dependency: all static checks + 55 dynamic, including real MCP
   ingest/search, hook injection, and idempotent reinstallation.
 - Verified (2026-12-14, Node 22.23.5, Windows; `scripts/smoke-minimax.mjs`):
   every hook run through the exact command `hooks/hooks.json` declares — under

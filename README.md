@@ -114,7 +114,7 @@ node minimax-plugin/scripts/install.mjs --core=zcode-plugin --data-dir=/path/to/
 node minimax-plugin/scripts/smoke-minimax.mjs --package="$HOME/.minimax/plugins/curator" --require-bundled-core
 ```
 
-预期：全部静态检查和 `53/53` 动态检查通过，包含自然语言召回、隐私门槛、真实 MCP 写入与读取。
+预期：全部静态检查和 `55/55` 动态检查通过，包含自然语言召回、隐私门槛、真实 MCP 写入与读取，以及 bundled-core 检查。
 
 开发源码副本的验证可先记录核心位置：
 
