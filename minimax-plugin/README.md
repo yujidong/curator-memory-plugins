@@ -92,9 +92,8 @@ assumed, not verified).
 
 ## What is verified, and what is not
 
-- **Verified for v0.2.2 (2026-12-29):** CRLF checkouts pass static validation;
-  v0.2.1 shared fallback recall and bundled-core installation remain covered. natural-language prompt hooks use the
-  shared fallback recall and pass the workspace project; the MCP search accepts
+- **Verified for v0.2.2 (2026-12-29):** CRLF checkouts pass static validation.
+  Natural-language prompt hooks use the shared fallback recall and pass the workspace project; the MCP search accepts
   the same optional `project`; the installed package contains its complete core.
   Source checks: 161 static + 53 dynamic. A temporary installed copy with no
   source-core dependency: all static checks + 53 dynamic, including real MCP
